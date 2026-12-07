@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danilo Nunes Melo, Senior Data Engineer</title>
+<meta name="description" content="Senior data engineer with 20 years of pipelines, data warehouses and data platforms, mostly for banks. Databricks, PySpark, AWS and Azure, plus LLM applications. Based near Zurich.">
+<link rel="canonical" href="https://danilonunesmelo.github.io/Dan_Portfolio/">
+<meta name="theme-color" content="#EEF2F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16212A" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Danilo Nunes Melo, Senior Data Engineer">
+<meta property="og:description" content="20 years of pipelines, data warehouses and data platforms, mostly for banks. Based near Zurich.">
+<meta property="og:url" content="https://danilonunesmelo.github.io/Dan_Portfolio/">
+<meta property="og:image" content="https://danilonunesmelo.github.io/Dan_Portfolio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Danilo Nunes Melo, senior data engineer. A career timeline drawn as pipeline bars from 2006 to 2026.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231C2B36'/%3E%3Crect x='5' y='8' width='12' height='4' rx='2' fill='%2394A3AB'/%3E%3Crect x='11' y='14' width='12' height='4' rx='2' fill='%23C99A3A'/%3E%3Crect x='17' y='20' width='10' height='4' rx='2' fill='%233FB5B0'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Danilo Nunes Melo",
+  "jobTitle": "Senior Data Engineer",
+  "url": "https://danilonunesmelo.github.io/Dan_Portfolio/",
+  "address": {"@type": "PostalAddress", "addressRegion": "Zurich", "addressCountry": "CH"},
+  "sameAs": [
+    "https://www.linkedin.com/in/danilo-nunes-melo-b980401b",
+    "https://github.com/DaniloNunesMelo"
+  ],
+  "knowsAbout": ["Data engineering", "PySpark", "Databricks", "Delta Lake", "AWS", "Azure", "Data warehousing", "Data Vault 2.0", "LLM applications"]
+}
+</script>
+
+<style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #EEF2F0;
+  --surface: #FFFFFF;
+  --ink: #1C2B36;
+  --muted: #56666F;
+  --rule: #CBD5D1;
+  --link: #0B6B6A;
+  --finance: #0E7C7B;
+  --industry: #B7862A;
+  --independent: #6B4E8C;
+  --earlier: #8796A0;
+  --track: #DDE5E1;
+
+  --measure: 42rem;
+  --wide: 68rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-4: clamp(2.6rem, 6.5vw, 4.4rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16212A;
+    --surface: #1D2A34;
+    --ink: #E3EAE7;
+    --muted: #9DABB2;
+    --rule: #2F3E49;
+    --link: #5CC8C2;
+    --finance: #3FB5B0;
+    --industry: #D9AE52;
+    --independent: #A98BD3;
+    --earlier: #6F7F89;
+    --track: #24323D;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-kerning: normal;
+}
+
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip {
+  position: absolute; left: 1rem; top: -3rem;
+  background: var(--ink); color: var(--paper);
+  padding: 0.5rem 0.9rem; border-radius: 4px; z-index: 10;
+}
+.skip:focus { top: 1rem; }
+
+.wrap {
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+
+/* ---------- Header ---------- */
+.site-head {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+  justify-content: space-between; align-items: baseline;
+  padding-block: 1.5rem;
+  font-size: var(--step--1);
+}
+.site-head nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.site-head .where { color: var(--muted); }
+
+/* ---------- Intro ---------- */
+.intro { padding-block: clamp(2rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem); }
+.intro h1 {
+  font-size: var(--step-4);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  max-width: 12ch;
+}
+.lede {
+  font-size: var(--step-2);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  max-width: 30ch;
+  margin: 1.5rem 0 0;
+}
+.intro .recent { max-width: var(--measure); color: var(--muted); margin: 1.25rem 0 0; }
+.status {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  margin-top: 1.75rem; font-weight: 600;
+}
+.status::before {
+  content: ""; width: 0.65rem; height: 0.65rem; border-radius: 50%;
+  background: var(--finance);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--finance) 22%, transparent);
+}
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.btn {
+  display: inline-block; padding: 0.7rem 1.15rem; border-radius: 6px;
+  font-weight: 600; text-decoration: none; border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.btn.primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
+
+/* ---------- Sections ---------- */
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--rule); }
+section > .wrap > h2 { font-size: var(--step-2); letter-spacing: -0.015em; font-weight: 700; }
+.section-note { color: var(--muted); max-width: var(--measure); margin: 0.6rem 0 0; }
+
+/* ---------- Career run grid (the one bold element) ---------- */
+.grid-head, .run > summary {
+  display: grid;
+  grid-template-columns: minmax(13rem, 17rem) 1fr;
+  gap: 0 1.5rem;
+  align-items: center;
+}
+.legend {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem;
+  list-style: none; padding: 0; margin: 1.75rem 0 0;
+  font-size: var(--step--1); color: var(--muted);
+}
+.legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.legend li::before { content: ""; width: 1.1rem; height: 0.5rem; border-radius: 99px; background: var(--c); }
+.legend .gap::before { background: repeating-linear-gradient(135deg, var(--earlier) 0 2px, transparent 2px 5px); }
+
+.grid-head { margin-top: 1.5rem; padding-bottom: 0.4rem; }
+.axis { position: relative; height: 1.3rem; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.axis span { position: absolute; left: calc((var(--y) - 2006) / 21 * 100%); transform: translateX(-50%); }
+.axis span:first-child { transform: none; }
+.axis span:last-child { transform: translateX(-100%); }
+
+.runs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.run { border-bottom: 1px solid var(--rule); }
+.run > summary {
+  list-style: none; cursor: pointer;
+  padding: 0.85rem 0;
+}
+.run > summary::-webkit-details-marker { display: none; }
+.run > summary:hover .role { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.who { display: flex; flex-direction: column; min-width: 0; }
+.role { font-weight: 650; display: flex; align-items: center; gap: 0.5rem; }
+.role::before {
+  content: ""; flex: none; width: 0.45rem; height: 0.45rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform 0.2s ease; margin-right: 0.15rem;
+}
+.run[open] .role::before { transform: rotate(45deg); }
+.when { font-size: var(--step--1); color: var(--muted); padding-left: 1.1rem; }
+
+.track {
+  position: relative; height: 1.25rem; border-radius: 99px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 21 * 4 - 1px), var(--rule) calc(100% / 21 * 4 - 1px) calc(100% / 21 * 4)),
+    var(--track);
+  background-position: calc(100% / 21 * 0) 0;
+}
+.bar {
+  position: absolute; top: 0; bottom: 0;
+  left: calc((var(--s) - 2006) / 21 * 100%);
+  width: max(0.6rem, calc((var(--e) - var(--s)) / 21 * 100%));
+  border-radius: 99px;
+  background: var(--c);
+  transform-origin: left center;
+}
+.bar.gap { background: repeating-linear-gradient(135deg, var(--earlier) 0 2px, transparent 2px 6px); }
+
+.c-finance { --c: var(--finance); }
+.c-industry { --c: var(--industry); }
+.c-independent { --c: var(--independent); }
+.c-earlier { --c: var(--earlier); }
+
+.detail {
+  padding: 0.25rem 0 1.5rem;
+  margin-left: calc(min(17rem, 30%) + 1.5rem);
+  max-width: var(--measure);
+}
+.detail p { margin: 0 0 0.6rem; }
+.detail ul { margin: 0; padding-left: 1.1rem; }
+.detail li { margin-bottom: 0.4rem; }
+.detail li::marker { color: var(--c); }
+.detail .stack { color: var(--muted); font-size: var(--step--1); margin-top: 0.75rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar { animation: grow 0.7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 70ms + 150ms); }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* ---------- Toolkit ---------- */
+.toolkit {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.75rem 2rem; margin: 2rem 0 0;
+}
+.toolkit div { border-top: 3px solid var(--c); padding-top: 0.8rem; }
+.toolkit dt { font-weight: 700; margin-bottom: 0.35rem; }
+.toolkit dd { margin: 0; color: var(--muted); }
+
+/* ---------- Work ---------- */
+.work-group { margin-top: 2.5rem; }
+.work-group > h3 { font-size: var(--step-1); font-weight: 700; }
+.work-group > p { color: var(--muted); margin: 0.4rem 0 0; max-width: var(--measure); }
+
+.projects { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 1px; background: var(--rule); border-block: 1px solid var(--rule); }
+.project {
+  background: var(--paper);
+  display: grid; grid-template-columns: minmax(13rem, 17rem) 1fr; gap: 0.5rem 1.5rem;
+  padding: 1.4rem 0;
+}
+.project h4 { margin: 0; font-size: var(--step-0); font-weight: 700; line-height: 1.3; }
+.project .kind { display: block; font-weight: 400; color: var(--muted); font-size: var(--step--1); margin-top: 0.2rem; }
+.project p { margin: 0; max-width: var(--measure); }
+.project .stack { color: var(--muted); font-size: var(--step--1); margin-top: 0.6rem; }
+.project .src { display: inline-block; margin-top: 0.6rem; font-weight: 600; font-size: var(--step--1); }
+.project figure { margin: 1rem 0 0; max-width: var(--measure); }
+.project img {
+  display: block; width: 100%; height: auto; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--surface);
+}
+.project figcaption { font-size: var(--step--1); color: var(--muted); margin-top: 0.4rem; }
+
+.legacy { margin: 1rem 0 0; padding-left: 1.1rem; max-width: var(--measure); }
+.legacy li { margin-bottom: 0.45rem; }
+.legacy span { color: var(--muted); }
+
+/* ---------- Background ---------- */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem 2.5rem; margin-top: 2rem; }
+.facts h3 { font-size: var(--step-0); font-weight: 700; margin-bottom: 0.5rem; }
+.facts ul { list-style: none; padding: 0; margin: 0; }
+.facts li { margin-bottom: 0.55rem; }
+.facts li span { display: block; color: var(--muted); font-size: var(--step--1); }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--rule); padding-block: 3rem 4rem; }
+footer h2 { font-size: var(--step-2); letter-spacing: -0.015em; }
+footer p { max-width: var(--measure); color: var(--muted); }
+.fine { font-size: var(--step--1); margin-top: 2.5rem; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 44rem) {
+  .grid-head { display: none; }
+  .run > summary { grid-template-columns: 1fr; gap: 0.5rem; }
+  .track { height: 0.8rem; }
+  .detail { margin-left: 1.1rem; }
+  .project { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .actions, .skip, .legend, .grid-head, .track { display: none; }
+  body { background: #fff; color: #000; }
+  .run .detail { display: block; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-head">
+  <span class="where">Danilo Nunes Melo, near Zurich</span>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap intro">
+    <h1>Danilo Nunes Melo</h1>
+    <p class="lede">Senior data engineer. Twenty years of pipelines, warehouses and data platforms, mostly for banks.</p>
+    <p class="recent">Most recently: Databricks, PySpark and Delta Lake on Azure at UBS, an Oracle and DB2 migration to AWS for Bayer, and LLM applications built on the Claude API. I have led teams of up to 10 engineers and worked across Brazil, Puerto Rico, Italy and Switzerland.</p>
+    <p class="status">Based near Zurich. Available now.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://www.linkedin.com/in/danilo-nunes-melo-b980401b" rel="me">Message me on LinkedIn</a>
+      <a class="btn" href="#work">See selected work</a>
+    </div>
+  </div>
+
+  <section id="career" aria-labelledby="career-title">
+    <div class="wrap">
+      <h2 id="career-title">Career, 2006 to today</h2>
+      <p class="section-note">Each bar is one engagement on a shared timeline. Open a row to read what I did there.</p>
+
+      <ul class="legend" aria-label="Bar colours">
+        <li class="c-finance">Banking and payments</li>
+        <li class="c-industry">Pharma, aerospace, industry</li>
+        <li class="c-independent">Training and own projects</li>
+        <li class="c-earlier">Earlier DWH and BI roles</li>
+        <li class="gap">Career break</li>
+      </ul>
+
+      <div class="grid-head" aria-hidden="true">
+        <span></span>
+        <div class="axis">
+          <span style="--y:2006">2006</span>
+          <span style="--y:2010">2010</span>
+          <span style="--y:2014">2014</span>
+          <span style="--y:2018">2018</span>
+          <span style="--y:2022">2022</span>
+          <span style="--y:2027">2027</span>
+        </div>
+      </div>
+
+      <ul class="runs">
+        <li>
+          <details class="run c-independent">
+            <summary>
+              <span class="who"><span class="role">Infosys, Zurich</span><span class="when">Software data engineer, 01/2026 to 07/2026</span></span>
+              <span class="track" aria-hidden="true"><span class="bar" style="--s:2026;--e:2026.583;--i:0"></span></span>
+            </summary>
+            <div class="detail">
+              <p>Time between client engagements, spent on training and hands-on portfolio work.</p>
+              <ul>
+                <li>AI engineering tracks on LLMs, RAG, agents and MCP (50 hours), plus Building with the Claude API.</li>
+                <li>Payments: domestic and international systems, SWIFT MT and ISO 20022 MX.</li>
+                <li>AWS Schema Conversion Tool for heterogeneous migrations, Azure Machine Learning, and Rust.</li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="run c-finance" open>
+            <summary>
+              <span class="who"><span class="role">UBS, through Infosys</span><span class="when">Software engineer, data, 01/2023 to 12/2025</span></span>
+              <span class="track" aria-hidden="true"><span class="bar" style="--s:2023;--e:2026;--i:1"></span></span>
+            </summary>
+            <div class="detail">
+              <ul>
+                <li>Designed and built pipelines and integration components that deliver enterprise data to business units.</li>
+                <li>Ran large-scale transformations on Databricks, Delta Lake and Spark (PySpark, Spark SQL) for warehouse and BI reporting.</li>
+                <li>Worked on the Azure stack: Data Factory, Blob Storage and ADLS Gen2, Azure DevOps CI/CD, and Unity Catalog for governed access.</li>
+                <li>Built data processing and machine learning solutions on Domino, including model deployment and monitoring.</li>
+                <li>Traced data issues and pipeline failures across dev, staging and production with other teams, and fixed the root causes.</li>
+              </ul>
+              <p class="stack">Databricks, Delta Lake, PySpark, Spark SQL, Azure Data Factory, Azure DevOps, Unity Catalog, Domino, Python REST integrations</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="run c-finance">
+            <summary>
+              <span class="who"><span class="role">Credit Suisse, through TEKsystems</span><span class="when">ML data engineer, 05/2022 to 11/2022</span></span>
+              <span class="track" aria-hidden="true"><span class="bar" style="--s:2022.333;--e:2022.917;--i:2"></span></span>
+            </summary>
+            <div class="detail">
+              <ul>
+                <li>Supported the Cloudera Machine Learning platform in a private cloud for the data science and ML engineering teams.</li>
+                <li>Led the move of data science workflows from Jupyter to CDSW: environments, dependency management and Docker runtimes.</li>
+                <li>Worked with enterprise architects on Docker images and MLOps CI/CD pipelines that shortened model deployment cycles.</li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="run c-industry">
+            <summary>
+              <span class="who"><span class="role">Bayer, through TCS</span><span class="when">Data engineer, remote, 05/2021 to 05/2022</span></span>
+              <span class="track" aria-hidden="true"><span class="bar" style="--s:2021.333;--e:2022.417;--i:3"></span></span>
+            </summary>
+            <div class="detail">
+              <ul>
+                <li>Designed and ran the migration from on-prem Oracle and IBM DB2 to AWS, with DMS for replication and Glue for schema conversion.</li>
+                <li>Wrote Python reconciliation checks that proved the migrated data was complete and matched the source systems.</li>
+                <li>Built PySpark, Spark SQL and Pandas pipelines, and serverless workflows with Glue, Lambda, Step Functions and DynamoDB.</li>
+                <li>Used GitLab CI/CD and Terraform for infrastructure as code, with automated Pylint checks.</li>
+              </ul>
+              <p class="stack">AWS DMS, Glue, Lambda, Step Functions, DynamoDB, Oracle, DB2, PySpark, Terraform, GitLab CI/CD</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="run c-earlier">
+            <summary>
+              <span class="who"><span class="role">Career break</span><span class="when">COVID-19 pandemic, 09/2020 to 05/2021</span></span>
+              <span class="track" aria-hidden="true"><span class="bar gap" style="--s:2020.667;--e:2021.333;--i:4"></span></span>
+            </summary>
+            <div class="detail">
+              <p>Kept working with Python, PySpark, Structured Streaming, Docker and Kubernetes on personal projects, and studied for the CCA 175 Spark and Hadoop developer exam.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="run c-industry">
+            <summary>
+              <span class="who"><span class="role">Tech Mahindra, Turin</span><span class="when">Full stack data engineer, 03/2020 to 09/2020</span></span>
+              <span class="track" aria-hidden="true"><span class="bar" style="--s:2020.167;--e:2020.667;--i:5"></span></span>
+            </summary>
+            <div class="detail">
+              <p>Modelled data with Data Vault 2.0 on a Lambda-architecture data lake, using Databricks with Spark SQL, Cloudera Hadoop and Bash automation. Also ran Agile delivery in Rally and Confluence.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="run c-industry">
+            <summary>
+              <span class="who"><span class="role">GE Avio Aero, Turin</span><span class="when">Full stack data engineer, 09/2019 to 03/2020</span></span>
+              <span class="track" aria-hidden="true"><span class="bar" style="--s:2019.667;--e:2020.167;--i:6"></span></span>
+            </summary>
+            <div class="detail">
+              <ul>
+                <li>Helped set up the Alation data catalog on the data lake for the governance programme, and Dataiku and Spotfire for self-service analytics.</li>
+                <li>Built Spark, SQL and Hive pipelines on Hadoop, and helped migrate to AWS (EC2, S3, Lambda, Aurora PostgreSQL).</li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="run c-finance">
+            <summary>
+              <span class="who"><span class="role">Evertec, San Juan</span><span class="when">Project leader and ETL/DWH architect, 03/2014 to 09/2019</span></span>
+              <span class="track" aria-hidden="true"><span class="bar" style="--s:2014.167;--e:2019.667;--i:7"></span></span>
+            </summary>
+            <div class="detail">
+              <ul>
+                <li>Led warehouse and ETL projects from requirements and estimation to delivery, managing a team of up to 10 consultants.</li>
+                <li>Led the Loan IQ integration that replaced a legacy COBOL system: designed the data architecture and history-keeping models, and delivered about 100 Informatica ETL processes against DB2 and mainframe copybooks, orchestrated in Control-M.</li>
+                <li>Handled card-payment files between card operator and bank, mainframe files and XML web-service payloads.</li>
+                <li>Ran data quality workshops on Informatica IDQ, supported the governance programme, and coordinated PCI data masking.</li>
+              </ul>
+              <p class="stack">Informatica PowerCenter, IDQ, IBM DB2, Sybase, Control-M, Cognos</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="run c-earlier">
+            <summary>
+              <span class="who"><span class="role">Earlier DWH and BI roles</span><span class="when">Brazil and Puerto Rico, 2006 to 2014</span></span>
+              <span class="track" aria-hidden="true"><span class="bar" style="--s:2006;--e:2014;--i:8"></span></span>
+            </summary>
+            <div class="detail">
+              <p>Built and supported data warehouses and BI at Claro PR (Kimball data marts, 30+ ETL projects), DuPont, Cacique Bank, Vivo, Natura and Santander, on Teradata, Oracle, Cognos, MicroStrategy and Business Objects.</p>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="toolkit" aria-labelledby="toolkit-title">
+    <div class="wrap">
+      <h2 id="toolkit-title">What I work with</h2>
+      <dl class="toolkit">
+        <div class="c-finance">
+          <dt>Pipelines and processing</dt>
+          <dd>Python, SQL, PySpark, Spark SQL, Structured Streaming, Airflow, Control-M, Informatica PowerCenter</dd>
+        </div>
+        <div class="c-industry">
+          <dt>Platforms and cloud</dt>
+          <dd>Databricks, Delta Lake, Azure Data Factory, ADLS, AWS DMS, Glue, Lambda, Step Functions, Docker, Kubernetes, Terraform</dd>
+        </div>
+        <div class="c-earlier">
+          <dt>Modelling and governance</dt>
+          <dd>Data Vault 2.0, Kimball, Inmon, Great Expectations, Informatica IDQ, Alation, Unity Catalog, PCI masking, SQL reconciliation</dd>
+        </div>
+        <div class="c-independent">
+          <dt>AI and delivery</dt>
+          <dd>Claude API, RAG, MCP, agents, local LLM inference, PyTest, GitHub Actions, GitLab CI/CD, Azure DevOps</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Selected work</h2>
+      <p class="section-note">Client work stays confidential, so these are projects I built on my own time.</p>
+
+      <div class="work-group">
+        <h3>Private projects</h3>
+        <p>The source code isn't public. I'm happy to walk through the code and architecture in an interview.</p>
+        <ul class="projects">
+          <li class="project">
+            <h4>Multi-tenant automation studio<span class="kind">Full-stack LLM application</span></h4>
+            <div>
+              <p>Plans, writes and schedules social media content for several brands from one admin console. It runs local and API LLM inference, uses a vision model to grade generated images before they go out, and enforces role-based access per tenant. Six post formats, 200+ API endpoints covered by 23 integration test suites.</p>
+              <p class="stack">Claude API, local LLM (Qwen), vision model, Node.js, Vite, SQLite</p>
+            </div>
+          </li>
+          <li class="project">
+            <h4>Relocation decision app<span class="kind">Full-stack web application</span></h4>
+            <div>
+              <p>Paste a rental listing and it compares that home with your current one: rent, the income tax difference between Swiss municipalities, commute cost and time, and a quality-of-living score. The calculation engine is fully unit-tested, tax rates sit in a versioned cache, and the API contract is written in OpenAPI and enforced in CI.</p>
+              <p class="stack">React, Vite, Node.js, browser-based listing parsing, OpenAPI, CI/CD</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="work-group">
+        <h3>Open source</h3>
+        <p>All in <a href="https://github.com/DaniloNunesMelo/Dan_Portfolio_Code">Dan_Portfolio_Code</a> on GitHub.</p>
+        <ul class="projects">
+          <li class="project">
+            <h4>Multi-region PySpark pipeline<span class="kind">Data engineering</span></h4>
+            <div>
+              <p>Turns contract and claim extracts from three regional source systems into one standard transaction schema. An Airflow DAG factory creates one DAG per region, Great Expectations gates run before and after each Spark job, and business rules live in per-region YAML, so adding a region needs no code change. 69 PyTest tests, CI with GitHub Actions.</p>
+              <p class="stack">PySpark, Spark SQL, Airflow, Great Expectations, PyTest, GitHub Actions</p>
+              <a class="src" href="https://github.com/DaniloNunesMelo/Dan_Portfolio_Code/tree/master/pyspark-transactions">View the source</a>
+            </div>
+          </li>
+          <li class="project">
+            <h4>SWIFT payment parser<span class="kind">Payments data</span></h4>
+            <div>
+              <p>Parses legacy MT103 (FIN text) and ISO 20022 pacs.008 (XML) payment messages and flattens them into analytical tables. No runtime dependencies beyond the standard library, 98 unit tests with coverage, linted with Ruff.</p>
+              <p class="stack">Python, XML, PyTest, Ruff, CI/CD</p>
+              <a class="src" href="https://github.com/DaniloNunesMelo/Dan_Portfolio_Code/tree/master/swift">View the source</a>
+            </div>
+          </li>
+          <li class="project">
+            <h4>Immigration dashboard<span class="kind">Analytics app</span></h4>
+            <div>
+              <p>Interactive dashboard for Italy and Canada migration data that pulls official figures from government and international APIs, and falls back to bundled files when they are down. It replaced two of my older Pandas and Spark RDD batch projects.</p>
+              <p class="stack">Python, Gradio, Plotly</p>
+              <a class="src" href="https://github.com/DaniloNunesMelo/Dan_Portfolio_Code/tree/master/immigration-chart">View the source</a>
+              <figure>
+                <img src="assets/img/dashboard.webp" width="1200" height="706" loading="lazy" decoding="async"
+                     alt="The immigration dashboard showing Italy's yearly immigration by origin country as a chart with filters for country, chart type and grouping.">
+                <figcaption>Italy view of the dashboard.</figcaption>
+              </figure>
+            </div>
+          </li>
+          <li class="project">
+            <h4>Local LLM stack<span class="kind">AI infrastructure</span></h4>
+            <div>
+              <p>Runs a quantised Qwen 2.5 7B model on an Intel GPU with OpenVINO Model Server, behind a LiteLLM proxy that speaks the Anthropic Messages API. Any app written for the Anthropic SDK can switch to local inference by changing one URL.</p>
+              <p class="stack">OpenVINO, LiteLLM, Python, uv</p>
+              <a class="src" href="https://github.com/DaniloNunesMelo/Dan_Portfolio_Code/tree/master/local_llm">View the source</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="work-group">
+        <h3>Earlier experiments</h3>
+        <ul class="legacy">
+          <li><a href="https://github.com/DaniloNunesMelo/Dan_Portfolio_Code/tree/master/spark-cluster">Standalone Spark cluster</a> <span>with Docker Compose, two workers and a history server.</span></li>
+          <li><a href="https://github.com/DaniloNunesMelo/Dan_Portfolio_Code/tree/master/spark-data-analysis/Spark-Streaming">Spark Structured Streaming</a> <span>job fed by a shell script that simulates a live file feed.</span></li>
+          <li><a href="https://github.com/DaniloNunesMelo/Dan_Portfolio_Code/tree/master/spark-data-analysis/Inter-Migr-Flows-Italy">Exploratory analysis with PySpark</a> <span>RDD pipelines run with spark-submit.</span></li>
+          <li><a href="https://github.com/DaniloNunesMelo/Dan_Portfolio_Code/tree/master/python-data-analysis">Exploratory analysis with Pandas</a> <span>on UN international migration data from 1980 to 2013.</span></li>
+          <li><a href="https://github.com/DaniloNunesMelo/Dan_Portfolio_Code/tree/master/shell-scripting">Shell scripts</a> <span>for automated Spark and package installs on Debian and Ubuntu.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="background" aria-labelledby="background-title">
+    <div class="wrap">
+      <h2 id="background-title">Education and languages</h2>
+      <div class="facts">
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li>Master's, International Business Administration<span>Polytechnic University of Puerto Rico, 2013 to 2016</span></li>
+            <li>Business Analysis specialization<span>USP Vanzolini Foundation, 2010 to 2011</span></li>
+            <li>Information Systems and Database Development<span>Anhembi Morumbi, São Paulo, 2004 to 2008</span></li>
+            <li>Scrum Foundation Professional Certificate<span>CertiProf</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <ul>
+            <li>Portuguese<span>Native</span></li>
+            <li>English and Spanish<span>Fluent</span></li>
+            <li>Italian<span>Professional</span></li>
+            <li>German<span>A2, intensive course toward B1</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I'm looking for a senior data engineering role on a modern data platform in the Zurich area or remote. LinkedIn is the fastest way to reach me.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://www.linkedin.com/in/danilo-nunes-melo-b980401b" rel="me">Message me on LinkedIn</a>
+      <a class="btn" href="https://github.com/DaniloNunesMelo" rel="me">GitHub profile</a>
+    </div>
+    <p class="fine">Hand-written HTML and CSS with no trackers or cookies.</p>
+  </div>
+</footer>
+</body>
+</html>
