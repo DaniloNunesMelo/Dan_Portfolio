@@ -293,6 +293,61 @@ section > .wrap > h2 { font-size: var(--step-2); letter-spacing: -0.015em; font-
 .legacy li { margin-bottom: 0.45rem; }
 .legacy span { color: var(--muted); }
 
+/* ---------- Architecture diagrams (HTML flow, reflows on mobile) ---------- */
+.project .flow { grid-column: 1 / -1; margin: 0.75rem 0 0; max-width: none; }
+.flow-stages {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  gap: 1.6rem; align-items: stretch;
+}
+.node {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.7rem 0.8rem;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.node b { display: block; color: var(--ink); font-weight: 650; margin-bottom: 0.2rem; }
+.node.model { box-shadow: inset 4px 0 0 var(--independent); padding-left: 1rem; }
+.node.gate { border-style: dashed; border-color: var(--independent); }
+.node .retry { display: block; margin-top: 0.45rem; color: var(--independent); font-weight: 600; }
+
+/* connector: a line plus a CSS triangle, drawn in the gap before each stage */
+.flow-stages > li + li::before,
+.flow-stages > li + li::after { content: ""; position: absolute; }
+.flow-stages > li { position: relative; }
+.flow-stages > li + li::before { left: -1.4rem; top: 50%; width: 1.05rem; height: 2px; background: var(--muted); }
+.flow-stages > li + li::after {
+  left: -0.42rem; top: calc(50% - 5px);
+  border-block: 6px solid transparent; border-left: 7px solid var(--muted);
+}
+.flow-stages > li > .node { height: 100%; }
+
+.fan { display: grid; gap: 0.5rem; height: 100%; }
+.fan .node { padding-block: 0.5rem; }
+
+.flow-rails {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem 1.5rem; margin-top: 1.25rem;
+  padding-top: 0.9rem; border-top: 2px solid var(--rule);
+  font-size: var(--step--1); color: var(--muted);
+}
+.flow-rails b { display: block; color: var(--ink); font-weight: 650; }
+.flow-rails p { margin: 0.15rem 0 0; }
+.flow figcaption { font-size: var(--step--1); color: var(--muted); margin-top: 0.9rem; max-width: var(--measure); }
+
+@media (max-width: 56rem) {
+  .flow-stages { grid-auto-flow: row; grid-auto-columns: auto; gap: 1.5rem; max-width: 30rem; }
+  .flow-stages > li + li::before { left: 1.5rem; top: -1.3rem; width: 2px; height: 0.95rem; }
+  .flow-stages > li + li::after {
+    left: calc(1.5rem - 5px); top: -0.45rem;
+    border-inline: 6px solid transparent; border-block: 0; border-top: 7px solid var(--muted);
+  }
+}
+
 /* ---------- Background ---------- */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem 2.5rem; margin-top: 2rem; }
 .facts h3 { font-size: var(--step-0); font-weight: 700; margin-bottom: 0.5rem; }
@@ -546,16 +601,53 @@ footer p { max-width: var(--measure); color: var(--muted); }
           <li class="project">
             <h4>Multi-tenant automation studio<span class="kind">Full-stack LLM application</span></h4>
             <div>
-              <p>Plans, writes and schedules social media content for several brands from one admin console. It runs local and API LLM inference, uses a vision model to grade generated images before they go out, and enforces role-based access per tenant. Six post formats, 200+ API endpoints covered by 23 integration test suites.</p>
-              <p class="stack">Claude API, local LLM (Qwen), vision model, Node.js, Vite, SQLite</p>
+              <p>Plans, writes and schedules Instagram content for several brands from one admin console. A vision model grades every generated image before it goes out, and each brand is an isolated tenant with its own data, theme and credentials. Models run locally on an Intel GPU in development and in the cloud in production, switchable at runtime. Eight post formats, 31 integration test groups and 20 unit test suites.</p>
+              <p class="stack">Claude, Gemini, OpenRouter, Qwen on OpenVINO, LiteLLM, Node.js, React, Vite, SQLite, Docker</p>
             </div>
+            <figure class="flow" aria-labelledby="flow-studio-cap">
+              <ol class="flow-stages">
+                <li><div class="node"><b>Scheduler</b>Fires each slot on the brand's local time, or on demand from the console</div></li>
+                <li><div class="node model"><b>Topic and image</b>Finds a local event, writes the caption, generates or picks a photo</div></li>
+                <li><div class="node gate model"><b>Image grader</b>Resolution and blank checks, then a vision model scores it<span class="retry">Below 0.7: regenerate</span></div></li>
+                <li><div class="node gate model"><b>Final judge</b>A text model reads the image description and can veto a real flaw</div></li>
+                <li><div class="node"><b>Build media</b>Image, reel with auto-picked music, carousel, story or flyer</div></li>
+                <li><div class="node"><b>Publish</b>Instagram Graph API, logged with a job ID</div></li>
+              </ol>
+              <div class="flow-rails">
+                <div><b>Model routing</b><p>Development: Qwen 2.5 7B on the laptop's Intel GPU through LiteLLM. Production: OpenRouter for captions, Gemini for images and grading.</p></div>
+                <div><b>Tenancy and access</b><p>Five roles across separate system and business admin areas, enforced on the server. Tests check that no brand can read another's data.</p></div>
+                <div><b>Content integrity</b><p>Before-and-after and testimonial posts always use real photos, so the automation can never invent a client result.</p></div>
+              </div>
+              <figcaption id="flow-studio-cap">How a post moves through the studio. Purple marks steps that call a model; dashed boxes are quality gates that can reject the output.</figcaption>
+            </figure>
           </li>
           <li class="project">
             <h4>Relocation decision app<span class="kind">Full-stack web application</span></h4>
             <div>
-              <p>Paste a rental listing and it compares that home with your current one: rent, the income tax difference between Swiss municipalities, commute cost and time, and a quality-of-living score. The calculation engine is fully unit-tested, tax rates sit in a versioned cache, and the API contract is written in OpenAPI and enforced in CI.</p>
-              <p class="stack">React, Vite, Node.js, browser-based listing parsing, OpenAPI, CI/CD</p>
+              <p>Paste a rental listing and it compares that home with your current one: rent, the income tax difference between Swiss municipalities, commute cost and time, and a quality-of-living score. The calculation engine has no I/O and is fully unit-tested, tax results come from the federal tax administration's calculator through a versioned cache, and the same features are exposed to AI agents through an MCP server.</p>
+              <p class="stack">React, Vite, Node.js, SQLite, Playwright, OpenAPI, MCP, Prometheus, Grafana, Docker</p>
             </div>
+            <figure class="flow" aria-labelledby="flow-reloc-cap">
+              <ol class="flow-stages">
+                <li><div class="node"><b>One input box</b>A link from six Swiss listing portals, a description in your own words, or the pasted page</div></li>
+                <li><div class="node"><b>Listing ingest</b>Renders the page in a headless browser. If a portal blocks it, searches that town instead</div></li>
+                <li>
+                  <div class="fan">
+                    <div class="node"><b>Income tax</b>Federal, cantonal and municipal, cached per year</div>
+                    <div class="node"><b>Commute</b>Swiss public transport times and fare zones</div>
+                    <div class="node"><b>Costs and quality</b>Rent, running costs, quality of living</div>
+                  </div>
+                </li>
+                <li><div class="node"><b>Compare engine</b>Pure functions with no I/O, covered by unit tests</div></li>
+                <li><div class="node"><b>Verdict</b>Colour-coded result against your current home, kept in your history</div></li>
+              </ol>
+              <div class="flow-rails">
+                <div><b>Interfaces</b><p>REST API with an OpenAPI contract that CI checks against every route, plus an MCP server so AI agents can run the same comparisons.</p></div>
+                <div><b>Privacy</b><p>Every query is scoped to the signed-in account in SQL. Guest mode keeps data only in the browser tab.</p></div>
+                <div><b>Operations</b><p>Docker on a cloud VM behind a tunnel, Prometheus and Grafana monitoring, backups that are integrity-checked before they count.</p></div>
+              </div>
+              <figcaption id="flow-reloc-cap">How a listing becomes a verdict. The three middle checks run for every listing.</figcaption>
+            </figure>
           </li>
         </ul>
       </div>
